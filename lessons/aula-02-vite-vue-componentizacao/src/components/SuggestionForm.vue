@@ -1,6 +1,11 @@
 <script setup>
 import { ref, computed } from 'vue'
 
+const LIMITES = {
+  titulo: { min: 5, max: 60 },
+  descricao: { min: 15, max: 300 },
+}
+
 const titulo = ref('')
 const descricao = ref('')
 const erroTitulo = ref('')
@@ -19,8 +24,8 @@ function validarTitulo() {
     return 'Informe o título da sugestão.'
   }
 
-  if (tamanho < 5 || tamanho > 60) {
-    return 'O título deve ter entre 5 e 60 caracteres.'
+  if (tamanho < LIMITES.titulo.min || tamanho > LIMITES.titulo.max) {
+    return `O título deve ter entre ${LIMITES.titulo.min} e ${LIMITES.titulo.max} caracteres.`
   }
 
   return ''
@@ -33,8 +38,8 @@ function validarDescricao() {
     return 'Informe a descrição da sugestão.'
   }
 
-  if (tamanho < 15 || tamanho > 300) {
-    return 'A descrição deve ter entre 15 e 300 caracteres.'
+  if (tamanho < LIMITES.descricao.min || tamanho > LIMITES.descricao.max) {
+    return `A descrição deve ter entre ${LIMITES.descricao.min} e ${LIMITES.descricao.max} caracteres.`
   }
 
   return ''
@@ -86,7 +91,9 @@ function limparFormulario() {
     <form data-testid="suggestion-form" @submit.prevent="registrarSugestao">
       <div class="field">
         <label for="sug-titulo">Título</label>
-        <p id="title-help" class="help">Obrigatório: de 5 a 60 caracteres.</p>
+        <p id="title-help" class="help">
+          Obrigatório: de {{ LIMITES.titulo.min }} a {{ LIMITES.titulo.max }} caracteres.
+        </p>
         <input
           id="sug-titulo"
           v-model="titulo"
@@ -110,7 +117,9 @@ function limparFormulario() {
 
       <div class="field">
         <label for="sug-descricao">Descrição</label>
-        <p id="description-help" class="help">Obrigatória: de 15 a 300 caracteres.</p>
+        <p id="description-help" class="help">
+          Obrigatória: de {{ LIMITES.descricao.min }} a {{ LIMITES.descricao.max }} caracteres.
+        </p>
         <textarea
           id="sug-descricao"
           v-model="descricao"
