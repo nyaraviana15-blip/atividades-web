@@ -1,8 +1,8 @@
 <template>
   <header class="app-header">
     <p class="eyebrow">IFMA · Projeto Integrador</p>
-    <h1>Projeto Integrador Web</h1>
-    <p>Primeiro protótipo organizado com Vue 3.</p>
+    <h1>Projeto Integrador de Sustentabilidade</h1>
+    <p>Prototipo web colaborativo desenvolvido pela turma com Vue 3.</p>
   </header>
 </template>
 

@@ -1,9 +1,9 @@
 <template>
   <article class="project-card">
-    <p class="label">Desafio inicial</p>
-    <h2>Problema observado</h2>
-    <p>Como tornar as informações do projeto mais claras para a comunidade?</p>
-    <button type="button">Marcar interesse</button>
+    <p class="label">Desafio do grupo</p>
+    <h2>Acesso à informação</h2>
+    <p>Como aproximar dados de sustentabilidade da comunidade por meio da web?</p>
+    <button type="button">Quero participar</button>
   </article>
 </template>
 

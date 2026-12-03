@@ -1,6 +1,6 @@
 <template>
   <footer class="app-footer">
-    <small>Desenvolvimento de Sistemas Web · IFMA · 2026</small>
+    <small>Desenvolvimento de Sistemas Web · Turma 2026 · IFMA</small>
   </footer>
 </template>
 
