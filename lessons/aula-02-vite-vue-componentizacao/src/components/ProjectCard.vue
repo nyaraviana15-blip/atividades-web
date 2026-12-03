@@ -1,9 +1,34 @@
+<script setup>
+defineProps({
+  label: {
+    type: String,
+    required: true,
+  },
+  title: {
+    type: String,
+    required: true,
+  },
+  description: {
+    type: String,
+    required: true,
+  },
+  interested: {
+    type: Boolean,
+    default: false,
+  },
+})
+
+const emit = defineEmits(['interest'])
+</script>
+
 <template>
   <article class="project-card">
-    <p class="label">Desafio do grupo</p>
-    <h2>Acesso à informação</h2>
-    <p>Como aproximar dados de sustentabilidade da comunidade por meio da web?</p>
-    <button type="button">Quero participar</button>
+    <p class="label">{{ label }}</p>
+    <h2>{{ title }}</h2>
+    <p>{{ description }}</p>
+    <button type="button" :disabled="interested" @click="emit('interest')">
+      {{ interested ? 'Interesse registrado' : 'Quero participar' }}
+    </button>
   </article>
 </template>
 
@@ -44,6 +69,11 @@ button {
 
 button:hover {
   background: #004522;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
 }
 
 button:focus-visible {
